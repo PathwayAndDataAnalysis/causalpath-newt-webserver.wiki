@@ -13,7 +13,7 @@ Assuming the server code is checked out to
 ```
 /home/sammy/Code/causalpath-newt-webserver
 ```
-and it is your current directory. `sammy` is your username.
+where `sammy` is your username and the directory is your current directory.
 
 You have node version 14 installed under
 ```
