@@ -37,7 +37,7 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
 Installing nvm using nvm
 
 ```bash
-nvm install 16
+nvm install 14
 ```
 
 Check version
@@ -48,7 +48,7 @@ node --version
 
 ### Windows
 
-- Visit https://nodejs.org/en/ and download installation file and install it
+- Visit https://nodejs.org/en/ and download the installation file and install it
 
 ### MacOS
 
