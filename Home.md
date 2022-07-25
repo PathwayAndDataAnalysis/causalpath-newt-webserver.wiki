@@ -4,7 +4,7 @@ CausalPath Webserver with new newt as a visualization tool.
 
 ### Requirements
 
-- Node v14.x.x or higher
+- Node v14.x.x
 
 #### Check node version
 
