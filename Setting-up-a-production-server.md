@@ -1,6 +1,6 @@
 # Setting up a production server for CausalPath Newt webserver
 
-This document describes how CausalPath webserver can be run in a production environment using PM2 and Nginx.
+This document describes how CausalPath webserver can be run in a production environment using PM2 and Nginx. We highly benefited from [this guide](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-node-js-application-for-production-on-ubuntu-22-04) during the preparation of this document.
 
 ### Prerequisites
 
@@ -61,7 +61,61 @@ sudo env PATH=$PATH:/home/sammy/.nvm/versions/node/v14.20.0/bin /home/sammy/.nvm
 sudo apt update
 sudo apt install nginx
 ```
+## Step 6. Allow HTTP connection through Nginx
+Type
+```
+sudo ufw app list
+```
+This will print available application profiles such as
+```
+Available applications:
+  Nginx Full
+  Nginx HTTP
+  Nginx HTTPS
+  OpenSSH
+```
+Allow HTTP by typing
+```
+sudo ufw allow 'Nginx HTTP'
+```
+Check if Nginx is up and running by
+```
+systemctl status nginx
+```
+## Step 7. Use Nginx as a reverse proxy
+Edit the file
+```
+/etc/nginx/sites-available/default
+```
+to make sure the `location` block has the below content
+```
+server {
+...
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+...
+}
+```
+Make sure you didn't introduce any error after the edit by typing
+```
+sudo nginx -t
+```
+Restart Nginx by
+```
+sudo systemctl restart nginx
+```
+After this operation, you should be able to access CausalPath webserver through port 80. 
 
-
-
+## Step 8. Check if it works
+Reboot the system by
+```
+sudo systemctl reboot -i
+```
+and see if the server starts up automatically.
 
