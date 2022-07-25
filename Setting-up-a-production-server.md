@@ -36,11 +36,11 @@ pm2 start npm --name CausalPath -- start
 ```
 Make sure the server is running without problems after this command.
 
-##Step 3. Save the PM2 current state
+## Step 3. Save the PM2 current state
 ```
 pm2 save
 ```
-##Step 4. Make PM2 a service.
+## Step 4. Make PM2 a service.
 Type
 ```
 pm2 startup systemd
@@ -56,7 +56,7 @@ Copy and paste the last line (it will have your user name instead of `sammy`, an
 sudo env PATH=$PATH:/home/sammy/.nvm/versions/node/v14.20.0/bin /home/sammy/.nvm/versions/node/v14.20.0/lib/node_modules/pm2/bin/pm2 startup systemd -u sammy --hp /home/sammy
 ```
 
-##Step 5. Install Nginx
+## Step 5. Install Nginx
 ```
 sudo apt update
 sudo apt install nginx
