@@ -19,7 +19,7 @@ You have node version 14 installed under
 ```
 /home/sammy/.nvm
 ```
-The server runs fine with the below command
+The server runs fine on port 3000 with the below command
 ```
 npm start
 ```
@@ -34,11 +34,28 @@ npm install pm2@latest -g
 ```
 pm2 start npm --name CausalPath -- start
 ```
-Make sure the server is running without problems after this command.
+Make sure the server is running without problems after this command on port 3000.
+
+Check the PM2 status with 
+```
+pm2 list
+```
 
 ## Step 3. Save the PM2 current state
 ```
 pm2 save
+```
+After the save, PM2 can be recovered to this state using the resurrect command. Try it with.
+```
+pm2 kill
+```
+and then
+```
+pm2 resurrect
+```
+Check the PM2 status with 
+```
+pm2 list
 ```
 ## Step 4. Make PM2 a service.
 Type
@@ -55,6 +72,23 @@ Copy and paste the last line (it will have your user name instead of `sammy`, an
 ```
 sudo env PATH=$PATH:/home/sammy/.nvm/versions/node/v14.20.0/bin /home/sammy/.nvm/versions/node/v14.20.0/lib/node_modules/pm2/bin/pm2 startup systemd -u sammy --hp /home/sammy
 ```
+After that, the PM2 service must start automatically when the system reboots. Test it with  
+```
+sudo systemctl reboot -i
+```
+If the service fails, then edit the file
+```
+/etc/systemd/system/pm2-sammy.service
+```
+And change the line 
+```
+After=network.target
+```
+into
+```
+After=multi-user.target
+```
+Try the reboot again.
 
 ## Step 5. Install Nginx
 ```
@@ -117,21 +151,4 @@ Reboot the system by
 ```
 sudo systemctl reboot -i
 ```
-and see if the server starts up automatically.
-
-If it doesn't start up automatically and the service fails, go to the next step.
-
-## Step 9. Reconfigure PM2 service
-Edit the file
-```
-/etc/systemd/system/pm2-sammy.service
-```
-And change the line 
-```
-After=network.target
-```
-into
-```
-After=multi-user.target
-```
-Try the reboot again.
+and see if the server starts up automatically and port 80 works.
