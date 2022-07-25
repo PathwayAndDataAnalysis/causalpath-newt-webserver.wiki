@@ -8,7 +8,7 @@ CausalPath Webserver with new newt as a visualization tool.
 
 #### Check node version
 
-- Enter `node --version` in your terminal and it should output `v14.x.x` or `v16.x.x`
+- Enter `node --version` in your terminal and it should output `v14.x.x`
 - if you do not see such output in your terminal, then you have to install node JS
 
 ## Installing Node JS
