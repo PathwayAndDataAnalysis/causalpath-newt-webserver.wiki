@@ -4,7 +4,7 @@ This document describes how CausalPath webserver can be run in a production envi
 
 ### Prerequisites
 
-Follow the guidelines in the README to download and run the app in the environment that the server will be hosted.
+Follow the guidelines in the [README](https://github.com/PathwayAndDataAnalysis/causalpath-newt-webserver/blob/main/README.md) to download and run the app in the environment that the server will be hosted.
 
 These instructions are tested on a VM with Ubuntu 20.04. 
 
