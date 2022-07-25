@@ -119,3 +119,19 @@ sudo systemctl reboot -i
 ```
 and see if the server starts up automatically.
 
+If it doesn't start up automatically and the service fails, go to the next step.
+
+## Step 9. Reconfigure PM2 service
+Edit the file
+```
+/etc/systemd/system/pm2-sammy.service
+```
+And change the line 
+```
+After=network.target
+```
+into
+```
+After=multi-user.target
+```
+Try the reboot again.
