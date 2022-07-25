@@ -40,6 +40,7 @@ Check the PM2 status with
 ```
 pm2 list
 ```
+Now, if the app crashes, PM2 will restart it.
 
 ## Step 3. Save the PM2 current state
 ```
@@ -48,13 +49,11 @@ pm2 save
 After the save, PM2 can be recovered to this state using the resurrect command. Try it with.
 ```
 pm2 kill
+pm2 list
 ```
 and then
 ```
 pm2 resurrect
-```
-Check the PM2 status with 
-```
 pm2 list
 ```
 ## Step 4. Make PM2 a service.
